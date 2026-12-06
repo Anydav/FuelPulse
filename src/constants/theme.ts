@@ -1,65 +1,38 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
- */
-
-import '@/global.css';
-
-import { Platform } from 'react-native';
+// FuelPulse "Bold" theme: colours and fonts taken from the design file.
 
 export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-  },
+  background: '#F2F2EC', // off-white page
+  ink: '#111111', // near-black: text, hero card, tab bar
+  lime: '#D7FF3F', // accent: fuel level, active tab
+  muted: '#5E5E57', // secondary text on light
+  mutedOnDark: '#BDBDB3', // secondary text on dark
+  panelDark: '#1E1E1C', // inner panel on the hero card
+  gaugeOff: '#2C2C29', // empty gauge segments
+  orange: '#FFB020', // "Used today" card
+  blue: '#8EC9FF', // "Ran today" card
+  purple: '#C9B8FF', // service mode card
+  white: '#FFFFFF',
+  green: '#2FA84F', // healthy status dot
+  red: '#FF4D4D', // alert badge
 } as const;
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
-
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
-
-export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
+// React Native ignores fontWeight for custom fonts on Android,
+// so each weight is its own font family name.
+export const Fonts = {
+  display: 'BricolageGrotesque_800ExtraBold', // big numbers, titles
+  displayBold: 'BricolageGrotesque_700Bold', // smaller headings
+  body: 'DMSans_400Regular',
+  bodyMedium: 'DMSans_500Medium',
+  bodySemi: 'DMSans_600SemiBold',
+  bodyBold: 'DMSans_700Bold',
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+export const Radius = {
+  hero: 32,
+  card: 24,
+  inner: 18,
+  pill: 999,
+} as const;
+
+// Height of the floating tab bar plus its gap, so screens can leave room for it.
+export const TabBarSpace = 68 + 20 + 16;
